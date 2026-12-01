@@ -1,43 +1,24 @@
-# iTALKPTT | Suite de Dashboards — Batch 1, Ajuste 2 (Branding)
+# Suite iTALKPTT — Batch 1 · Ajuste 3 (radio y Rastreo GPS)
 
-**Archivo de producción estática:** `index.html` (raíz del repositorio).  
-**Fecha:** 30 de noviembre de 2026.  
-**Versión base:** Batch 1 — Ajuste 1.
+Versión basada en `Batch1_Ajuste2_Branding`, preservando los cuatro módulos y el estilo corporativo. No incorpora inicio de sesión ni código de Supabase.
 
-## Alcance de esta revisión
+## Cambios
+- Pantalla temporal de carga con el **GIF de radio** proporcionado en el HTML de branding original: inicio, navegación entre módulos, procesamiento de archivos y limpieza de datos. No retrasa artificialmente la operación de análisis.
+- Corrección del lector CSV de **Drives and Stops / Posición de parada**: admite coordenadas en una sola celda o separadas en dos columnas cuando no están entrecomilladas.
+- Numeración cronológica de **todas las paradas GPS válidas**, incluso las menores de dos minutos. El panel lateral permite seleccionar una parada y abrir su ficha.
+- Tramos dibujados entre posiciones conocidas antes/después del movimiento. **Son líneas aproximadas**, nunca la geometría real de las calles recorridas; el CSV no aporta coordenadas intermedias.
+- Las capas de paradas y ruta pueden mostrarse aun con el proveedor de mosaicos deshabilitado (`Sin mapa`). Google Maps requiere clave propia y facturación habilitada.
 
-- Identidad visual homologada con el HTML de **iTALKPTT Servicio Técnico** entregado como referencia: logotipo institucional blanco/azul, azul #1F7CC0, azul marino #12263A, base clara #F4F7FB, tipografías Inter / Made Tommy y estados con colores institucionales.
-- Cabecera de navegación y cuatro módulos mantienen su funcionalidad original y los controles de idioma/tema.
-- No se incorporan credenciales, scripts, conexiones Supabase, catálogos ni permisos de **Servicio Técnico**: ese proyecto es independiente.
-- El análisis de CSV/Excel sigue realizándose en el navegador. La URL pública no significa almacenamiento de informes en Cloudflare.
+## Publicar una actualización en GitHub + Cloudflare Pages
+1. **Respalda** el `index.html` actual del repositorio `Brandon-Tech1-iTALKPTT/Suite-Dashboard`.
+2. Descomprime este ZIP. En GitHub abre `index.html` del repositorio, elige **Edit this file**, pega el contenido del nuevo `index.html` o usa Upload files para reemplazarlo, y confirma **Commit changes** en `main`.
+3. Si el repositorio está conectado a Cloudflare Pages, se publicará automáticamente en `https://suite-dashboard.pages.dev/` tras el despliegue exitoso.
+4. Recarga con **Ctrl+Shift+R** y comprueba que los cuatro módulos sigan funcionando.
+5. En Rastreo GPS carga el CSV `Drives and Stops - Patria 1- 660.csv`; verifica paradas con coordenadas, lista cronológica y líneas de movimiento.
+6. Si el mapa de fondo no aparece, selecciona **Sin mapa**: las paradas y los tramos deben seguir visibles. Para calles es necesario un proveedor de mapas disponible y autorizado.
 
-## Cómo instalar en GitHub y Cloudflare Pages
+### Privacidad
+Los reportes siguen analizándose en el navegador. El hosting estático por sí solo **no es un sistema de login** ni una nube privada. No subas informes de clientes al repositorio público.
 
-1. Descomprime el ZIP en tu equipo.
-2. Abre **GitHub → New repository**, asigna un nombre distinto al proyecto Servicio Técnico, por ejemplo `italkptt-suite-dashboards`.
-3. Sube **`index.html`** y **`README.md`** a la raíz del repositorio mediante **Add file → Upload files → Commit changes**. **No subas el ZIP como único archivo:** Cloudflare necesita `index.html`.
-4. En el panel de Cloudflare, abre **Workers & Pages → Create application → Pages → Connect to Git** (los nombres pueden variar ligeramente). Autoriza GitHub y elige el repositorio nuevo.
-5. Framework preset: **None**. Build command: **vacío** (si obliga a proporcionar uno, `exit 0`). Build output directory: **`.`** (raíz) y production branch `main`.
-6. Guarda y despliega. Visita la URL `https://<proyecto>.pages.dev` que Cloudflare te proporcione.
-7. Para actualizar, reemplaza y confirma `index.html` en el mismo repositorio. Cloudflare desplegará automáticamente el nuevo commit.
-
-## Pruebas obligatorias tras publicar
-
-- Abrir y cambiar entre Checklist, ShiftHero, PatrolSync y Rastreo GPS.
-- Verificar el logotipo, textos, contraste y controles de idioma / modo claro y oscuro.
-- Importar un archivo ficticio o de prueba en cada módulo; comprobar filtros, periodos, KPIs y exportación.
-- En ShiftHero, crear un turno y verificar que persiste después de recargar en el **mismo navegador y dominio**.
-- En Rastreo GPS, confirmar la carga del mapa, paradas numeradas y ventanas emergentes. Google Maps necesita su propia API Key de dominio; publicar por HTTPS NO activa el mapa automáticamente.
-- Confirmar apertura de borradores de Gmail/Outlook si se usan; **no se envían mensajes automáticamente**.
-
-## Seguridad y límites
-
-- El sitio **Pages puede ser accesible públicamente** aunque el repositorio GitHub sea privado. No cargar datos reales hasta decidir controles de acceso y políticas de privacidad.
-- Los informes CSV/XLSX cargados se procesan en el navegador. El almacenamiento local depende de navegador, origen y permisos; no se sincroniza entre computadoras.
-- NO incluir claves secretas de Google Maps o de servicios backend en GitHub. Las claves de JavaScript de mapas, si se utilizan, deben restringirse por HTTP referrer y por API, y monitorearse.
-- El mapa callejero o satelital depende de servicios de terceros y su disponibilidad y condiciones de uso. Verificar en la URL publicada.
-- La suite sigue siendo un reporteador operativo. Sus indicadores de jornada, cumplimiento y nómina son preliminares y requieren validación antes de decisiones laborales o pagos.
-
-## Conservación de proyecto previo
-
-No sobrescribir `italkptt-servicio-tecnico` ni subir el HTML de Servicio Técnico junto con esta suite. Ese archivo se utilizó **solo para referencia visual**. El README entregado por Servicio Técnico describía procedimientos de base de datos ajenos a esta suite.
+### Límites
+No afirma que el recorrido pase exactamente por las líneas rectas mostradas; no hay telemetría GPS intermedia en el CSV. La versión no elimina el acceso público a la URL ni agrega control de usuarios.
