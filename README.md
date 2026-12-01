@@ -1,24 +1,24 @@
-# Suite iTALKPTT — Batch 1 · Ajuste 3 (radio y Rastreo GPS)
-
-Versión basada en `Batch1_Ajuste2_Branding`, preservando los cuatro módulos y el estilo corporativo. No incorpora inicio de sesión ni código de Supabase.
+# Suite iTALKPTT — Batch 1 / Ajuste 4 — Trazabilidad GPS + Paradas
 
 ## Cambios
-- Pantalla temporal de carga con el **GIF de radio** proporcionado en el HTML de branding original: inicio, navegación entre módulos, procesamiento de archivos y limpieza de datos. No retrasa artificialmente la operación de análisis.
-- Corrección del lector CSV de **Drives and Stops / Posición de parada**: admite coordenadas en una sola celda o separadas en dos columnas cuando no están entrecomilladas.
-- Numeración cronológica de **todas las paradas GPS válidas**, incluso las menores de dos minutos. El panel lateral permite seleccionar una parada y abrir su ficha.
-- Tramos dibujados entre posiciones conocidas antes/después del movimiento. **Son líneas aproximadas**, nunca la geometría real de las calles recorridas; el CSV no aporta coordenadas intermedias.
-- Las capas de paradas y ruta pueden mostrarse aun con el proveedor de mosaicos deshabilitado (`Sin mapa`). Google Maps requiere clave propia y facturación habilitada.
+- Rastreo GPS admite **HTML** exportado por Cloud Command además de CSV/XLSX/PDF.
+- El HTML contiene en este ejemplo 11,428 posiciones GPS y una tabla de 398 periodos (199 detenidos, 199 en movimiento).
+- Se representa la secuencia registrada en el mapa y se superponen las paradas cronológicas numeradas.
+- Al hacer clic en una parada se muestran entrada, fin, duración y coordenadas; se puede centrar desde la lista.
+- Si se cargan CSV/XLSX/PDF sin puntos GPS intermedios, la app sigue dibujando segmentos **aproximados**, no calles inventadas.
+- Interrupciones de más de 20 minutos entre posiciones no se unen como si el equipo hubiera recorrido la línea.
+- No se ejecuta código del HTML importado ni se usa el token Mapbox de su contenido. Los archivos se leen localmente.
+- Se mantuvieron los otros tres módulos, controles de idioma/tema y branding sin agregar inicio de sesión.
 
-## Publicar una actualización en GitHub + Cloudflare Pages
-1. **Respalda** el `index.html` actual del repositorio `Brandon-Tech1-iTALKPTT/Suite-Dashboard`.
-2. Descomprime este ZIP. En GitHub abre `index.html` del repositorio, elige **Edit this file**, pega el contenido del nuevo `index.html` o usa Upload files para reemplazarlo, y confirma **Commit changes** en `main`.
-3. Si el repositorio está conectado a Cloudflare Pages, se publicará automáticamente en `https://suite-dashboard.pages.dev/` tras el despliegue exitoso.
-4. Recarga con **Ctrl+Shift+R** y comprueba que los cuatro módulos sigan funcionando.
-5. En Rastreo GPS carga el CSV `Drives and Stops - Patria 1- 660.csv`; verifica paradas con coordenadas, lista cronológica y líneas de movimiento.
-6. Si el mapa de fondo no aparece, selecciona **Sin mapa**: las paradas y los tramos deben seguir visibles. Para calles es necesario un proveedor de mapas disponible y autorizado.
+## Publicar (GitHub + Cloudflare Pages)
+1. Descomprime este ZIP. En tu repositorio GitHub `Brandon-Tech1-iTALKPTT/Suite-Dashboard`, sustituye el `index.html` con el contenido de este paquete y sube el README.
+2. Confirma los cambios con **Commit changes** sobre `main`. Cloudflare Pages redeplegará automáticamente.
+3. Abre `https://suite-dashboard.pages.dev/` y fuerza actualización con Ctrl+Shift+R.
+4. En Rastreo GPS, carga el archivo HTML exportado por Cloud Command; comprueba número de puntos GPS y de paradas. Usa los filtros para ver un solo día.
 
-### Privacidad
-Los reportes siguen analizándose en el navegador. El hosting estático por sí solo **no es un sistema de login** ni una nube privada. No subas informes de clientes al repositorio público.
-
-### Límites
-No afirma que el recorrido pase exactamente por las líneas rectas mostradas; no hay telemetría GPS intermedia en el CSV. La versión no elimina el acceso público a la URL ni agrega control de usuarios.
+## Limitaciones
+- El HTML de prueba abarca **octubre de 2026**, mientras que el CSV anterior que se compartió correspondía a **noviembre**. No mezclar periodos si se pretende analizar una fecha concreta.
+- La línea sigue puntos GPS reales; no garantiza identificar exactamente qué carril o calle se recorrió entre dos muestras.
+- Los mapas base usan proveedores externos; la integración definitiva de Google Maps requiere configuración autorizada.
+- No se guarda la importación en la nube ni en una base de datos. No subir archivos reales al repositorio.
+- Se requiere validación final en Cloudflare con el reporte original; las pruebas automatizadas locales no verifican proveedores externos.
